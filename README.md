@@ -11,7 +11,7 @@ A production website for a real local business, built as fast static pages with 
 ## Features
 
 - **Two-page site** (home and services) with sections for services, before/after results, about, FAQ, and contact
-- **Before/after image sliders** showing real pool rescues, plus a photo gallery with controls
+- **Before/after image sliders** and a service gallery, using illustrative images until client photos are available
 - **Direct contact actions**: click-to-call and WhatsApp links throughout
 - **Light/dark theme** applied before first paint to avoid a flash of the wrong theme
 - **Scroll reveals, stat counters, and ARIA-compliant tabs**, all written in TypeScript with no inline handlers

@@ -14,7 +14,7 @@ import sys
 import urllib.parse
 
 ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else ".")
-PAGES = ["index.html", "services.html", "404.html"]
+PAGES = sorted(f for f in os.listdir(ROOT) if f.endswith(".html") and not f.startswith("google"))
 EXTERNAL = re.compile(r"^(https?:|mailto:|tel:|data:|//)", re.I)
 JS_URL = re.compile(r"^\s*javascript:", re.I)
 SITEMAP_LOC = re.compile(r"<loc>\s*([^<\s]+)\s*</loc>")
