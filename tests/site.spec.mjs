@@ -176,6 +176,31 @@ test('hero wipe runs once, stops when touched, and respects reduced motion', asy
   expect(await wipes()).toBe(0);
 });
 
+test('scrolling from the hero photo leaves the divider where it was', async ({ page, context, isMobile }) => {
+  test.skip(!isMobile, 'Needs a touch screen');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/index.html');
+  const range = page.locator('.ba--hero .ba__range');
+  const box = await range.boundingBox();
+  const session = await context.newCDPSession(page);
+  const touch = (type, x, y) => session.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
+  const swipe = async (dx, dy) => {
+    const x = box.x + box.width * 0.25;
+    const y = box.y + box.height * 0.6;
+    await touch('touchStart', x, y);
+    for (let step = 1; step <= 10; step++) await touch('touchMove', x + (dx * step) / 10, y + (dy * step) / 10);
+    await touch('touchEnd');
+  };
+
+  await swipe(0, -200);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(50);
+  await expect(range).toHaveValue('50');
+
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await swipe(120, 0);
+  await expect.poll(async () => Number(await range.inputValue())).toBeGreaterThan(50);
+});
+
 test('"How green is it?" offers three keyboard-reachable WhatsApp links', async ({ page }) => {
   await page.goto('/index.html');
   const cards = page.locator('#how-green .green-card');

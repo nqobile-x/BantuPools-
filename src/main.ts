@@ -213,7 +213,10 @@ function initBeforeAfter(): void {
 
     /* Ends the hero's opening wipe so it never fights the person using the slider */
     const touched = (): void => { container.classList.add('ba--touched'); };
-    range.addEventListener('pointerdown', touched);
+    /* A swipe that scrolls the page still moves a range input on touchstart, so put it back */
+    let restingValue = range.value;
+    range.addEventListener('pointerdown', () => { restingValue = range.value; touched(); });
+    range.addEventListener('pointercancel', () => { range.value = restingValue; update(); });
     range.addEventListener('input', () => { touched(); update(); });
     update();
   });
