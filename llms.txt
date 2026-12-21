@@ -23,6 +23,10 @@
 
 - [Home](https://www.bantupools.co.za/): overview, before/after results, recent projects, reviews, FAQ
 - [Services](https://www.bantupools.co.za/services.html): detailed breakdown of cleaning, repairs and renovation services
+- [Green pool rescue](https://www.bantupools.co.za/green-pool-cleaning-johannesburg.html): Algae, sludge and cloudy water, cleared and rebalanced.
+- [Pool pump repairs](https://www.bantupools.co.za/pool-pump-repairs-johannesburg.html): Noisy, leaking, tripping or dead pumps, and tired filters.
+- [Pool leak detection](https://www.bantupools.co.za/pool-leak-detection-johannesburg.html): A free test to do at home, then pressure testing to find the leak.
+- [Pool resurfacing](https://www.bantupools.co.za/pool-resurfacing-johannesburg.html): Marbelite, quartz and pebble finishes for worn-out pools.
 - [Full plain-text version of this site](https://www.bantupools.co.za/llms-full.txt): every service, answer and fact in one file
 
 ## Optional
