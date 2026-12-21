@@ -201,6 +201,7 @@ def json_ld(page, url):
                 "@id": SITE + "#business",
                 "name": "Bantu Pools",
                 "telephone": "+27836883238",
+                "email": "bantupools@gmail.com",
                 "url": SITE,
             },
             "areaServed": [{"@type": "City", "name": "Johannesburg"}]
