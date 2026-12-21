@@ -211,7 +211,13 @@ function initBeforeAfter(): void {
       container.style.setProperty('--pos', `${range.value}%`);
     };
 
-    range.addEventListener('input', update);
+    /* Ends the hero's opening wipe so it never fights the person using the slider */
+    const touched = (): void => { container.classList.add('ba--touched'); };
+    /* A swipe that scrolls the page still moves a range input on touchstart, so put it back */
+    let restingValue = range.value;
+    range.addEventListener('pointerdown', () => { restingValue = range.value; touched(); });
+    range.addEventListener('pointercancel', () => { range.value = restingValue; update(); });
+    range.addEventListener('input', () => { touched(); update(); });
     update();
   });
 }
@@ -367,11 +373,13 @@ function initPoolStory(smoothScroll: boolean): void {
 }
 
 /* ================================================
-   7. QUICK QUOTE — passes context into WhatsApp
+   7. QUICK QUOTE — passes context into WhatsApp or an email draft
    ================================================ */
 
 /** Matches the input's maxlength in index.html. Keeps the wa.me URL short. */
 const AREA_MAX_LENGTH = 60;
+
+const QUOTE_EMAIL = 'bantupools@gmail.com';
 
 function initQuoteBuilder(): void {
   const form = document.getElementById('quoteBuilder') as HTMLFormElement | null;
@@ -380,7 +388,7 @@ function initQuoteBuilder(): void {
 
   areaInput.addEventListener('input', () => areaInput.setCustomValidity(''));
 
-  form.addEventListener('submit', (event: Event) => {
+  form.addEventListener('submit', (event: SubmitEvent) => {
     event.preventDefault();
     const data = new FormData(form);
     const service = String(data.get('service') ?? 'pool help');
@@ -392,8 +400,35 @@ function initQuoteBuilder(): void {
       return;
     }
     const message = `Hi Bantu Pools, I need help with ${service}. My area is ${area}. I can send a photo for a free quote.`;
+    /* WhatsApp is the first submit button, so pressing Enter uses it */
+    if ((event.submitter as HTMLButtonElement | null)?.value === 'email') {
+      const subject = `Quote request: ${service} in ${area}`;
+      window.location.href = `mailto:${QUOTE_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
+      return;
+    }
     window.open(`https://wa.me/27836883238?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
   });
+}
+
+/* ================================================
+   FLOATING WHATSAPP BUTTON
+   ================================================ */
+
+/** Hides the floating button (phones only, see styles.css) over [data-fab-clear] blocks. */
+function initFabClearance(): void {
+  const fab = document.querySelector<HTMLElement>('.fab');
+  const zones = document.querySelectorAll('[data-fab-clear]');
+  if (!fab || !zones.length || !('IntersectionObserver' in window)) return;
+
+  const inView = new Set<Element>();
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) inView.add(entry.target);
+      else inView.delete(entry.target);
+    });
+    fab.classList.toggle('fab--clear', inView.size > 0);
+  });
+  zones.forEach((zone) => observer.observe(zone));
 }
 
 /* ================================================
@@ -514,6 +549,7 @@ document.addEventListener('DOMContentLoaded', (): void => {
   initBeforeAfter();
   initPoolStory(smoothScroll);
   initQuoteBuilder();
+  initFabClearance();
   initYear();
   initThemeToggle();
 });
