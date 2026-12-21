@@ -175,7 +175,10 @@ function initBeforeAfter() {
         const update = () => {
             container.style.setProperty('--pos', `${range.value}%`);
         };
-        range.addEventListener('input', update);
+        /* Ends the hero's opening wipe so it never fights the person using the slider */
+        const touched = () => { container.classList.add('ba--touched'); };
+        range.addEventListener('pointerdown', touched);
+        range.addEventListener('input', () => { touched(); update(); });
         update();
     });
 }
@@ -330,10 +333,11 @@ function initPoolStory(smoothScroll) {
     }
 }
 /* ================================================
-   7. QUICK QUOTE — passes context into WhatsApp
+   7. QUICK QUOTE — passes context into WhatsApp or an email draft
    ================================================ */
 /** Matches the input's maxlength in index.html. Keeps the wa.me URL short. */
 const AREA_MAX_LENGTH = 60;
+const QUOTE_EMAIL = 'bantupools@gmail.com';
 function initQuoteBuilder() {
     const form = document.getElementById('quoteBuilder');
     const areaInput = document.getElementById('quoteArea');
@@ -352,8 +356,35 @@ function initQuoteBuilder() {
             return;
         }
         const message = `Hi Bantu Pools, I need help with ${service}. My area is ${area}. I can send a photo for a free quote.`;
+        /* WhatsApp is the first submit button, so pressing Enter uses it */
+        if (event.submitter?.value === 'email') {
+            const subject = `Quote request: ${service} in ${area}`;
+            window.location.href = `mailto:${QUOTE_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
+            return;
+        }
         window.open(`https://wa.me/27836883238?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
     });
+}
+/* ================================================
+   FLOATING WHATSAPP BUTTON
+   ================================================ */
+/** Hides the floating button (phones only, see styles.css) over [data-fab-clear] blocks. */
+function initFabClearance() {
+    const fab = document.querySelector('.fab');
+    const zones = document.querySelectorAll('[data-fab-clear]');
+    if (!fab || !zones.length || !('IntersectionObserver' in window))
+        return;
+    const inView = new Set();
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting)
+                inView.add(entry.target);
+            else
+                inView.delete(entry.target);
+        });
+        fab.classList.toggle('fab--clear', inView.size > 0);
+    });
+    zones.forEach((zone) => observer.observe(zone));
 }
 /* ================================================
    8. FOOTER YEAR
@@ -456,6 +487,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initBeforeAfter();
     initPoolStory(smoothScroll);
     initQuoteBuilder();
+    initFabClearance();
     initYear();
     initThemeToggle();
 });

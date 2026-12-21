@@ -569,116 +569,219 @@ p {
   transform: translateY(-7px) rotate(-45deg);
 }
 
-/* ---------- Hero ---------- */
+/* ---------- Hero: green to blue ---------- */
+@property --pos {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 50%;
+}
+
 .hero {
-  position: relative;
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding-block: clamp(7rem, 14vh, 9rem) clamp(2.5rem, 5vh, 4rem);
+  display: grid;
+  align-content: center;
+  padding-block: 5.75rem clamp(2rem, 6vh, 4rem);
   overflow: clip;
-  background: var(--ink);
-}
-
-.hero__bg,
-.hero__bg img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.hero__bg img {
-  object-fit: cover;
-  object-position: center 65%;
-}
-
-.hero__bg::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1;
+  color: #fff;
   background:
     var(--noise),
-    linear-gradient(90deg, oklch(15% 0.035 250 / 0.74) 0%, oklch(15% 0.035 250 / 0.38) 52%, oklch(15% 0.035 250 / 0.08) 100%),
-    linear-gradient(200deg, oklch(20% 0.04 250 / 0.18) 0%, oklch(17% 0.038 250 / 0.4) 55%, oklch(15% 0.035 250 / 0.82) 100%);
+    radial-gradient(70% 60% at 80% 10%, oklch(58% 0.155 247 / 0.28), transparent 65%),
+    var(--ink);
 }
 
-.hero__content {
-  position: relative;
-  z-index: 2;
-  color: #fff;
-  max-width: 780px;
+.hero__grid {
+  display: grid;
+  gap: 1.25rem;
+  width: 100%;
 }
 
-.hero__badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  background: oklch(100% 0 0 / 0.1);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid oklch(100% 0 0 / 0.2);
-  padding: 0.5rem 1.1rem;
-  border-radius: 999px;
-  font-size: var(--fs-sm);
-  font-weight: 700;
-  margin-bottom: 1.75rem;
+.ba.ba--hero {
+  aspect-ratio: 3 / 2;
+  border-radius: var(--r-lg);
 }
 
-.hero__badge-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: oklch(78% 0.2 152);
-  box-shadow: 0 0 0 0 oklch(78% 0.2 152 / 0.6);
-  animation: ping 2.2s ease-out infinite;
-}
-
-@keyframes ping {
-  70% {
-    box-shadow: 0 0 0 9px oklch(78% 0.2 152 / 0);
-  }
-
-  100% {
-    box-shadow: 0 0 0 0 oklch(78% 0.2 152 / 0);
-  }
+.hero__caption {
+  margin-top: 0.4rem;
+  font-size: var(--fs-xs);
+  color: oklch(88% 0.012 240 / 0.8);
 }
 
 .hero__title {
-  font-size: var(--fs-display);
+  font-size: clamp(2.4rem, 1.4rem + 3.4vw, 4rem);
   font-weight: 800;
   letter-spacing: -0.035em;
-  line-height: 1.02;
+  line-height: 1.05;
   color: #fff;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.hero__title span {
+  display: block;
 }
 
 .hero__desc {
   font-size: var(--fs-lead);
   color: oklch(94% 0.008 230 / 0.85);
-  max-width: 56ch;
-  margin-bottom: 2.25rem;
-  line-height: 1.65;
+  max-width: 46ch;
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
 }
 
 .hero__actions {
   display: flex;
-  gap: 0.9rem;
   flex-wrap: wrap;
+  gap: 0.9rem;
 }
 
-/* Glass stat strip */
+.hero__note {
+  margin-top: 1rem;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: oklch(92% 0.01 230 / 0.75);
+}
+
+@media (max-width: 480px) {
+  .hero__actions .btn {
+    width: 100%;
+    padding-inline: 1rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .hero {
+    min-height: min(100svh, 50rem);
+    padding-top: 7rem;
+  }
+
+  .hero__grid {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(2rem, 4vw, 3.5rem);
+  }
+}
+
+/* One wipe from green to blue on load. It ends on the slider's own --pos, and
+   stops for good once someone touches the slider (.ba--touched, main.ts). */
+@media (prefers-reduced-motion: no-preference) {
+  .ba--hero:not(.ba--touched) {
+    animation: hero-wipe 2.8s 0.6s cubic-bezier(0.65, 0, 0.35, 1) backwards;
+  }
+
+  .ba--hero:not(.ba--touched) .ba__chip--after {
+    animation: hero-chip 0.5s 1.4s backwards;
+  }
+}
+
+@keyframes hero-wipe {
+  0% {
+    --pos: 0%;
+  }
+
+  65% {
+    --pos: 88%;
+  }
+}
+
+@keyframes hero-chip {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Without JavaScript the slider cannot move, so show a still half-and-half. */
+@media (scripting: none) {
+  .ba__range,
+  .ba__handle,
+  .hero__drag {
+    display: none;
+  }
+}
+
+/* ---------- How green is it? ---------- */
+.greens {
+  padding-block: clamp(2.75rem, 2rem + 4vw, 4.5rem);
+}
+
+.greens__list {
+  display: grid;
+  gap: 0.75rem;
+  margin-block: 1.5rem;
+}
+
+@media (min-width: 800px) {
+  .greens__list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.green-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: 100%;
+  padding: 0.8rem 1.1rem 0.8rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition: translate var(--t-fast), border-color var(--t-fast);
+}
+
+.green-card:hover {
+  translate: 0 -2px;
+  border-color: var(--azure);
+}
+
+.green-card__water {
+  flex: none;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: var(--r-sm);
+}
+
+.green-card__water--light {
+  background: linear-gradient(160deg, oklch(84% 0.11 170), oklch(68% 0.13 152));
+}
+
+.green-card__water--dark {
+  background: linear-gradient(160deg, oklch(54% 0.12 148), oklch(36% 0.08 142));
+}
+
+.green-card__water--swamp {
+  background: linear-gradient(160deg, oklch(38% 0.06 118), oklch(19% 0.03 105));
+}
+
+.green-card__text {
+  flex: 1;
+  display: grid;
+  line-height: 1.4;
+}
+
+.green-card__name {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--heading);
+}
+
+.green-card__desc {
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+}
+
+.green-card .icon {
+  color: var(--whatsapp);
+}
+
+/* Stat strip */
+.stats-band {
+  background: var(--ink);
+  padding-block: clamp(1.5rem, 4vw, 2.5rem);
+}
+
 .hero__stats {
-  position: relative;
-  z-index: 2;
-  margin-top: clamp(3rem, 7vh, 5rem);
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   background: oklch(100% 0 0 / 0.08);
-  backdrop-filter: blur(16px) saturate(1.3);
-  -webkit-backdrop-filter: blur(16px) saturate(1.3);
   border: 1px solid oklch(100% 0 0 / 0.16);
   border-radius: var(--r-lg);
   overflow: hidden;
@@ -712,23 +815,6 @@ p {
   text-transform: uppercase;
   color: oklch(92% 0.01 230 / 0.66);
   margin-top: 0.25rem;
-}
-
-/* Scroll-driven hero parallax (progressive enhancement) */
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .hero__bg img {
-      animation: hero-drift linear both;
-      animation-timeline: scroll();
-      animation-range: 0 100vh;
-    }
-
-    @keyframes hero-drift {
-      to {
-        transform: translateY(9%) scale(1.06);
-      }
-    }
-  }
 }
 
 /* ---------- Marquee ---------- */
@@ -1262,6 +1348,14 @@ p {
 .quote-builder__form select, .quote-builder__form input { width: 100%; border: 1px solid var(--line); border-radius: .8rem; background: var(--surface); color: var(--text); padding: .85rem 1rem; font: inherit; min-height: 3.1rem; transition: border-color var(--t-fast), box-shadow var(--t-fast); }
 .quote-builder__form select:focus, .quote-builder__form input:focus { outline: 3px solid oklch(75% .12 210 / .4); outline-offset: 2px; border-color: var(--azure); }
 .quote-builder__form .btn { margin-top: 1rem; justify-content: center; }
+.quote-builder__form .btn--outline { margin-top: 0; }
+.btn--outline { border: 1.5px solid var(--line); color: var(--azure-text); }
+.btn--outline:hover { border-color: var(--azure); }
+.quote-builder__note { font-size: var(--fs-xs); color: var(--text-3); text-align: center; }
+@media (scripting: none) {
+  .quote-builder__form > :not(noscript) { display: none; }
+  .quote-builder__form noscript { display: grid; gap: .65rem; }
+}
 @media (max-width: 800px) {
   .quote-builder__grid { grid-template-columns: 1fr; gap: 2rem; }
   .quote-builder::after { inset: 48% 0 0; background: linear-gradient(0deg, var(--paper), oklch(96% .02 220 / .55)), url('assets/img/johannesburg-pool-morning-720.webp') center / cover; }
@@ -1327,12 +1421,6 @@ p {
   grid-template-columns: repeat(2, 1fr);
   gap: clamp(0.75rem, 2vw, 1.25rem);
   padding-block: 0.5rem 0;
-}
-
-@media (min-width: 900px) {
-  .gallery__track {
-    grid-template-columns: repeat(3, 1fr);
-  }
 }
 
 @media (max-width: 480px) {
@@ -1708,7 +1796,7 @@ p {
   background: var(--whatsapp);
   color: #fff;
   box-shadow: 0 10px 30px oklch(70% 0.18 152 / 0.45);
-  transition: transform var(--t-fast), box-shadow var(--t-fast);
+  transition: transform var(--t-fast), box-shadow var(--t-fast), opacity var(--t-fast), visibility var(--t-fast);
 }
 
 .fab::before {
@@ -1739,6 +1827,14 @@ p {
 .fab .icon {
   width: 28px;
   height: 28px;
+}
+
+/* Phones: step aside where the page already has a WhatsApp action (main.ts) */
+@media (max-width: 800px) {
+  .fab--clear {
+    opacity: 0;
+    visibility: hidden;
+  }
 }
 
 /* ---------- Services Page ---------- */
@@ -2198,42 +2294,6 @@ html.lenis {
   }
 }
 
-/* ---------- Before/After rescue grid ---------- */
-.ba-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(1.25rem, 2.5vw, 1.75rem);
-  margin-top: 2.5rem;
-}
-
-.ba-grid__meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  margin-bottom: 0.75rem;
-  padding-inline: 0.25rem;
-}
-
-.ba-grid__step {
-  font-family: var(--font-display);
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--azure-text);
-}
-
-.ba-grid__tag {
-  font-size: 0.75rem;
-  font-weight: 700;
-  padding: 0.25rem 0.7rem;
-  border-radius: 999px;
-  background: var(--paper-2);
-  border: 1px solid var(--line);
-  color: var(--text-2);
-}
-
 .gallery__caption strong {
   display: inline-flex;
   align-items: center;
@@ -2348,12 +2408,6 @@ html.lenis {
 
 @media (max-width: 900px) {
   .about-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 640px) {
-  .ba-grid {
     grid-template-columns: 1fr;
   }
 }

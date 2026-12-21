@@ -165,7 +165,7 @@
         "about": { "@id": "https://www.bantupools.co.za/#business" },
         "mainEntity": { "@id": "https://www.bantupools.co.za/#business" },
         "primaryImageOfPage": { "@type": "ImageObject", "url": "https://www.bantupools.co.za/assets/img/og-image.jpg" },
-        "dateModified": "2026-09-20"
+        "dateModified": "2026-12-21"
       }
     ]
   }
@@ -239,7 +239,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
 
   <!-- Preload hero image -->
-  <link rel="preload" as="image" imagesrcset="assets/img/pool-after-800.webp 800w, assets/img/pool-after-1280.webp 1280w, assets/img/pool-after-1920.webp 1920w" imagesizes="100vw" type="image/webp">
+  <link rel="preload" as="image" imagesrcset="assets/img/pool-before-800.webp 800w, assets/img/pool-before-1280.webp 1280w" imagesizes="(max-width: 899px) 100vw, 640px" type="image/webp" fetchpriority="high">
 
   <!-- Theme bootstrap: applies saved/system theme before paint (no flash) -->
   <script src="theme.js"></script>
@@ -312,42 +312,92 @@
 
   <main id="main">
 
-    <!-- ===== HERO ===== -->
+    <!-- ===== HERO: green to blue ===== -->
     <section class="hero" id="home">
-      <div class="hero__bg">
-        <img
-          src="assets/img/pool-after-1280.webp"
-          srcset="assets/img/pool-after-800.webp 800w, assets/img/pool-after-1280.webp 1280w, assets/img/pool-after-1920.webp 1920w"
-          sizes="100vw"
-          alt="Luxury swimming pool with crystal-clear turquoise water, tropical palms and mountain backdrop at golden hour"
-          width="1920" height="1072"
-          fetchpriority="high" decoding="async">
-      </div>
+      <div class="container hero__grid">
+        <figure class="hero__compare">
+          <div class="ba ba--hero">
+            <img src="assets/img/pool-before-1280.webp" srcset="assets/img/pool-before-800.webp 800w, assets/img/pool-before-1280.webp 1280w" sizes="(max-width: 899px) 100vw, 640px" alt="Neglected backyard pool with dark green water and floating leaves" width="1280" height="714" fetchpriority="high" decoding="async">
+            <img class="ba__after" src="assets/img/pool-clean-1280.webp" srcset="assets/img/pool-clean-640.webp 640w, assets/img/pool-clean-800.webp 800w, assets/img/pool-clean-960.webp 960w, assets/img/pool-clean-1280.webp 1280w" sizes="(max-width: 899px) 100vw, 640px" alt="The same pool with clear blue water and a technician testing it" width="1280" height="714" decoding="async">
+            <div class="ba__divider" aria-hidden="true">
+              <div class="ba__handle">
+                <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+                <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+              </div>
+            </div>
+            <span class="ba__chip ba__chip--after">After</span>
+            <span class="ba__chip ba__chip--before">Before</span>
+            <input class="ba__range" type="range" min="0" max="100" value="50" step="0.1" aria-label="Compare before and after: slide to reveal the cleaned pool">
+          </div>
+          <figcaption class="hero__caption">Illustrative images. <span class="hero__drag">Drag to compare.</span></figcaption>
+        </figure>
 
-      <div class="container hero__content">
-        <p class="hero__badge reveal">
-          <span class="hero__badge-dot"></span>
-          Licensed &amp; insured · Johannesburg &amp; surrounds
-        </p>
-        <h1 class="hero__title reveal d1">
-          We bring pools <span class="tint">back to life.</span>
-        </h1>
-        <p class="hero__desc reveal d2">
-          Cleaning, repairs and full renovations by a team that treats your pool like its own.
-          Crystal-clear water, healthy chemistry, zero hassle — all year round.
-        </p>
-        <div class="hero__actions reveal d3">
-          <a href="https://wa.me/27836883238?text=Hi%20Bantu%20Pools%2C%20I%27d%20like%20a%20free%20quote%20please" class="btn btn--whatsapp btn--lg" target="_blank" rel="noopener noreferrer">
-            <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
-            Get a free quote
-          </a>
-          <a href="services.html" class="btn btn--ghost btn--lg">
-            Explore services
-            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
-          </a>
+        <div class="hero__content">
+          <h1 class="hero__title">
+            <span>Hail on Friday.</span>
+            <span>Green by Sunday.</span>
+            <span class="tint">Sorted by us.</span>
+          </h1>
+          <p class="hero__desc">Joburg storms are rough on a pool. Send us yours at its worst and we&rsquo;ll tell you what it needs.</p>
+          <div class="hero__actions" data-fab-clear>
+            <a href="https://wa.me/27836883238?text=Hi%20Bantu%20Pools%2C%20here%27s%20a%20photo%20of%20my%20pool.%20Can%20I%20get%20a%20free%20quote%3F" class="btn btn--whatsapp btn--lg" target="_blank" rel="noopener noreferrer">
+              <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+              Send a photo of your pool
+            </a>
+          </div>
+          <p class="hero__note">Free quotes &middot; Licensed &amp; insured &middot; Johannesburg &amp; surrounds</p>
         </div>
       </div>
+    </section>
 
+    <!-- ===== HOW GREEN IS IT? ===== -->
+    <section class="greens" id="how-green" aria-labelledby="how-green-title">
+      <div class="container">
+        <h2 id="how-green-title" class="section-title">How green is it?</h2>
+        <p class="section-sub">Pick one. WhatsApp opens with it already typed. Add your photo and send.</p>
+        <ul class="greens__list" data-fab-clear>
+          <li>
+            <a class="green-card" href="https://wa.me/27836883238?text=Hi%20Bantu%20Pools%2C%20my%20pool%20is%20light%20green.%20Can%20I%20get%20a%20free%20quote%3F%20I%27ll%20send%20a%20photo." target="_blank" rel="noopener noreferrer">
+              <span class="green-card__water green-card__water--light" aria-hidden="true"></span>
+              <span class="green-card__text">
+                <span class="green-card__name">Light green</span>
+                <span class="green-card__desc">You can still see the bottom.</span>
+              </span>
+              <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+              <span class="sr-only">Opens WhatsApp</span>
+            </a>
+          </li>
+          <li>
+            <a class="green-card" href="https://wa.me/27836883238?text=Hi%20Bantu%20Pools%2C%20my%20pool%20is%20dark%20green.%20Can%20I%20get%20a%20free%20quote%3F%20I%27ll%20send%20a%20photo." target="_blank" rel="noopener noreferrer">
+              <span class="green-card__water green-card__water--dark" aria-hidden="true"></span>
+              <span class="green-card__text">
+                <span class="green-card__name">Dark green</span>
+                <span class="green-card__desc">The floor has disappeared.</span>
+              </span>
+              <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+              <span class="sr-only">Opens WhatsApp</span>
+            </a>
+          </li>
+          <li>
+            <a class="green-card" href="https://wa.me/27836883238?text=Hi%20Bantu%20Pools%2C%20my%20pool%20is%20a%20swamp.%20Can%20I%20get%20a%20free%20quote%3F%20I%27ll%20send%20a%20photo." target="_blank" rel="noopener noreferrer">
+              <span class="green-card__water green-card__water--swamp" aria-hidden="true"></span>
+              <span class="green-card__text">
+                <span class="green-card__name">Swamp</span>
+                <span class="green-card__desc">Black water, leaves and sludge.</span>
+              </span>
+              <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+              <span class="sr-only">Opens WhatsApp</span>
+            </a>
+          </li>
+        </ul>
+        <a href="green-pool-cleaning-johannesburg.html" class="link-arrow">
+          What each level needs
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <div class="stats-band">
       <div class="container">
         <dl class="hero__stats reveal d4">
           <div class="stat">
@@ -372,7 +422,7 @@
           </div>
         </dl>
       </div>
-    </section>
+    </div>
 
     <!-- ===== MARQUEE ===== -->
     <div class="marquee" aria-hidden="true">
@@ -399,9 +449,9 @@
       <div class="container">
         <div class="section-head">
           <p class="eyebrow reveal">What we do</p>
-          <h2 class="section-title reveal d1">Every pool, covered.</h2>
+          <h2 class="section-title reveal d1">Whatever the weather left behind.</h2>
           <p class="section-sub reveal d2">
-            One team for the whole lifecycle of your pool — weekly care, urgent fixes and complete transformations.
+            Weekly cleaning, repairs and renovations. One team for all of it.
           </p>
         </div>
 
@@ -414,8 +464,7 @@
               </div>
               <h3 class="bento__title">Pool Cleaning &amp; Maintenance</h3>
               <p class="bento__desc">
-                Weekly visits that keep your water swim-ready: skimming, vacuuming, filter care and precise
-                chemical balancing. We even rescue the greenest of pools.
+                Leaves after a storm, green after a warm week. We skim, vacuum, brush and balance the chemicals.
               </p>
               <a href="services.html#cleaning" class="link-arrow">
                 Learn more
@@ -438,7 +487,7 @@
               </div>
               <h3 class="bento__title">Equipment Repairs</h3>
               <p class="bento__desc">
-                Pumps, filters, heaters and leaks — diagnosed fast and fixed properly, before small faults become big bills.
+                Noisy pump, tired filter, a level that keeps dropping? We find the fault before it gets expensive.
               </p>
               <a href="services.html#repairs" class="link-arrow">
                 Learn more
@@ -458,7 +507,7 @@
               </div>
               <h3 class="bento__title">Renovations &amp; Resurfacing</h3>
               <p class="bento__desc">
-                Tired pool? We re-marble, retile and relight — turning dated pools into the best feature of your home.
+                Rough plaster, cracked tiles, old lights? We re-marble, retile and relight.
               </p>
               <a href="services.html#renovations" class="link-arrow">
                 Learn more
@@ -473,9 +522,9 @@
               <div class="bento__icon">
                 <svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>
               </div>
-              <h3 class="bento__title">Not sure what your pool needs?</h3>
+              <h3 class="bento__title">Not sure what&rsquo;s wrong?</h3>
               <p class="bento__desc">
-                WhatsApp us a photo of your pool and we'll tell you exactly what it needs — with a free, no-obligation quote.
+                Take a photo and send it. We&rsquo;ll tell you what it needs. Free quote, no obligation.
               </p>
               <a href="https://wa.me/27836883238?text=Hi%20Bantu%20Pools%2C%20here%27s%20a%20photo%20of%20my%20pool" class="btn btn--whatsapp" target="_blank" rel="noopener noreferrer">
                 <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
@@ -492,15 +541,15 @@
       <div class="container">
         <div class="section-head section-head--center">
           <p class="eyebrow reveal">Before and after</p>
-          <h2 class="section-title reveal d1">Drag to see the difference.</h2>
+          <h2 class="section-title reveal d1">Green to blue, same garden.</h2>
           <p class="section-sub reveal d2">
-            From dark green algae to crystal-clear water: this is what a green-to-clean rescue aims for. Illustrative images.
+            Drag the handle. This is what a green-to-clean rescue aims for. Illustrative images.
           </p>
         </div>
 
         <div class="ba reveal" id="beforeAfter">
-          <img src="assets/img/pool-before-1280.webp" srcset="assets/img/pool-before-800.webp 800w, assets/img/pool-before-1280.webp 1280w" sizes="(max-width: 1240px) 100vw, 1160px" alt="Neglected residential pool filled with dark green algae and floating debris, before treatment" width="1280" height="714" loading="lazy" decoding="async">
-          <img class="ba__after" src="assets/img/pool-clean-1280.webp" srcset="assets/img/pool-clean-800.webp 800w, assets/img/pool-clean-1280.webp 1280w" sizes="(max-width: 1240px) 100vw, 1160px" alt="The same pool now crystal-clear turquoise with a technician testing the water chemistry" width="1280" height="714" loading="lazy" decoding="async">
+          <img src="assets/img/stone-courtyard-before-960.webp" srcset="assets/img/stone-courtyard-before-640.webp 640w, assets/img/stone-courtyard-before-960.webp 960w" sizes="(max-width: 1240px) 100vw, 1160px" alt="Courtyard pool with green algae water before treatment" width="960" height="536" loading="lazy" decoding="async">
+          <img class="ba__after" src="assets/img/stone-courtyard-960.webp" srcset="assets/img/stone-courtyard-640.webp 640w, assets/img/stone-courtyard-960.webp 960w" sizes="(max-width: 1240px) 100vw, 1160px" alt="The same courtyard pool with clear turquoise water" width="960" height="536" loading="lazy" decoding="async">
 
           <div class="ba__divider" aria-hidden="true">
             <div class="ba__handle">
@@ -512,66 +561,7 @@
           <span class="ba__chip ba__chip--after">After</span>
           <span class="ba__chip ba__chip--before">Before</span>
 
-          <input class="ba__range" type="range" min="0" max="100" value="50" step="0.1" aria-label="Compare before and after: slide to reveal the cleaned pool">
-        </div>
-
-        <p class="ba__hint reveal d1">
-          <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>
-          Drag the handle
-          <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
-        </p>
-      </div>
-    </section>
-
-    <!-- ===== MORE RESCUES GRID ===== -->
-    <section class="section ba-section" id="rescues">
-      <div class="container">
-        <div class="section-head section-head--center">
-          <p class="eyebrow reveal">More examples</p>
-          <h2 class="section-title reveal d1">We’ve seen it all.</h2>
-          <p class="section-sub reveal d2">Drag each slider to see the change a rescue or restoration can make. Illustrative images.</p>
-        </div>
-
-        <div class="ba-grid">
-          <div class="reveal">
-            <div class="ba-grid__meta">
-              <span class="ba-grid__step">02 / Courtyard rescue</span>
-              <span class="ba-grid__tag">Algae to crystal blue</span>
-            </div>
-            <div class="ba">
-              <img src="assets/img/stone-courtyard-before-640.webp" srcset="assets/img/stone-courtyard-before-640.webp 640w, assets/img/stone-courtyard-before-960.webp 960w" sizes="(max-width: 640px) 100vw, 50vw" alt="Neglected stone-courtyard swimming pool filled with dark green algae and floating leaves before treatment" width="960" height="536" loading="lazy" decoding="async">
-              <img class="ba__after" src="assets/img/stone-courtyard-640.webp" srcset="assets/img/stone-courtyard-640.webp 640w, assets/img/stone-courtyard-960.webp 960w" sizes="(max-width: 640px) 100vw, 50vw" alt="The same stone-courtyard pool restored to sparkling turquoise water with clean mosaic tile and flagstone coping" width="960" height="536" loading="lazy" decoding="async">
-              <div class="ba__divider" aria-hidden="true">
-                <div class="ba__handle">
-                  <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>
-                  <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
-                </div>
-              </div>
-              <span class="ba__chip ba__chip--after">After</span>
-              <span class="ba__chip ba__chip--before">Before</span>
-              <input class="ba__range" type="range" min="0" max="100" value="50" step="0.1" aria-label="Compare before and after: slide to reveal the restored courtyard pool">
-            </div>
-          </div>
-
-          <div class="reveal d1">
-            <div class="ba-grid__meta">
-              <span class="ba-grid__step">03 / Full shell &amp; water restore</span>
-              <span class="ba-grid__tag">New finish, clear water</span>
-            </div>
-            <div class="ba">
-              <img src="assets/img/sequence-before-640.webp" srcset="assets/img/sequence-before-640.webp 640w, assets/img/sequence-before-960.webp 960w" sizes="(max-width: 640px) 100vw, 50vw" alt="Freeform residential pool with green algae water and weathered stone coping before restoration" width="960" height="540" loading="lazy" decoding="async">
-              <img class="ba__after" src="assets/img/sequence-clear-640.webp" srcset="assets/img/sequence-clear-640.webp 640w, assets/img/sequence-clear-960.webp 960w" sizes="(max-width: 640px) 100vw, 50vw" alt="The same freeform pool after restoration with immaculate pale stone coping and crystal-clear blue water" width="960" height="540" loading="lazy" decoding="async">
-              <div class="ba__divider" aria-hidden="true">
-                <div class="ba__handle">
-                  <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>
-                  <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
-                </div>
-              </div>
-              <span class="ba__chip ba__chip--after">After</span>
-              <span class="ba__chip ba__chip--before">Before</span>
-              <input class="ba__range" type="range" min="0" max="100" value="50" step="0.1" aria-label="Compare before and after: slide to reveal the restored freeform pool">
-            </div>
-          </div>
+          <input class="ba__range" type="range" min="0" max="100" value="50" step="0.1" aria-label="Compare before and after: slide to reveal the restored courtyard pool">
         </div>
       </div>
     </section>
@@ -585,7 +575,7 @@
         <div class="container pool-story__content">
           <p class="eyebrow pool-story__eyebrow">Johannesburg pool care</p>
           <h2 id="pool-story-title" class="pool-story__title">Same garden.<br><span>A whole new feeling.</span></h2>
-          <p class="pool-story__copy">Imagine the possibilities. Scroll from tired water to a fresh finish, clear blue days and evenings worth staying home for.</p>
+          <p class="pool-story__copy">The first hot weekend is coming. Scroll from tired water to a fresh finish and a clear blue pool.</p>
           <div class="pool-story__locations" aria-label="Core service areas">
             <span>Johannesburg</span><span>Sandton</span><span>Randburg</span><span>Roodepoort</span><span>Midrand</span>
           </div>
@@ -617,10 +607,10 @@
         <div class="quote-builder__intro reveal">
           <p class="eyebrow">A faster way to start</p>
           <h2 id="quote-builder-title" class="section-title">Tell us what the pool needs.</h2>
-          <p class="section-sub">Choose a service and your area. We’ll open WhatsApp with a useful, ready-to-send message — no forms disappearing into a black hole.</p>
+          <p class="section-sub">Pick a service and type your suburb. We write the message, you send it on WhatsApp or by email.</p>
           <p class="quote-builder__micro">Free quotes · Photo-first assessment · Johannesburg & surrounds</p>
         </div>
-        <form class="quote-builder__form reveal d1" id="quoteBuilder">
+        <form class="quote-builder__form reveal d1" id="quoteBuilder" aria-labelledby="quote-builder-title" data-fab-clear>
           <label for="quoteService">I need help with</label>
           <select id="quoteService" name="service" required>
             <option value="Pool cleaning / weekly maintenance">Pool cleaning or weekly maintenance</option>
@@ -631,7 +621,13 @@
           </select>
           <label for="quoteArea">My suburb / area</label>
           <input id="quoteArea" name="area" type="text" autocomplete="address-level2" placeholder="e.g. Fourways" maxlength="60" required>
-          <button class="btn btn--primary btn--lg" type="submit">Start my free quote <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+          <button class="btn btn--primary btn--lg" type="submit" name="via" value="whatsapp"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> Send on WhatsApp</button>
+          <button class="btn btn--outline" type="submit" name="via" value="email"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Email instead</button>
+          <p class="quote-builder__note">Nothing is saved on this site. You send the message yourself.</p>
+          <noscript>
+            <a class="btn btn--primary btn--lg" href="https://wa.me/27836883238?text=Hi%20Bantu%20Pools%2C%20I%27d%20like%20a%20free%20quote%20for%20my%20pool." target="_blank" rel="noopener noreferrer">Send on WhatsApp</a>
+            <a class="btn btn--outline" href="mailto:bantupools@gmail.com?subject=Pool%20quote%20request">Email instead</a>
+          </noscript>
         </form>
       </div>
     </section>
@@ -641,7 +637,7 @@
       <div class="container">
         <div class="section-head">
           <p class="eyebrow reveal">How it works</p>
-          <h2 class="section-title reveal d1">Sparkling water in three steps.</h2>
+          <h2 class="section-title reveal d1">Photo first. Three steps.</h2>
         </div>
 
         <ol class="steps">
@@ -652,7 +648,7 @@
               Send us a photo
             </h3>
             <p class="step__desc">
-              WhatsApp a photo of your pool — green, broken or just tired. No site visit needed to get started.
+              Green, broken or just tired. WhatsApp us a photo. No site visit needed to start.
             </p>
           </li>
           <li class="step reveal d1">
@@ -662,17 +658,17 @@
               Get a same-day quote
             </h3>
             <p class="step__desc">
-              We assess, quote and schedule fast — usually within hours. Clear pricing, no surprises.
+              We look, quote and book a time, usually within hours. Clear pricing, no surprises.
             </p>
           </li>
           <li class="step reveal d2">
             <p class="step__num" aria-hidden="true">03</p>
             <h3 class="step__title">
               <svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg>
-              We make it sparkle
+              We sort it out
             </h3>
             <p class="step__desc">
-              Our team does the work and keeps it that way with optional weekly care. You just swim.
+              We do the work, and weekly care keeps it that way if you want it. You just swim.
             </p>
           </li>
         </ol>
@@ -684,73 +680,38 @@
       <div class="container">
         <div class="section-head">
           <p class="eyebrow reveal">Gallery</p>
-          <h2 class="section-title reveal d1">What we can do for your pool.</h2>
+          <h2 class="section-title reveal d1">Before the first hot weekend.</h2>
           <p class="section-sub reveal d2">Cleaning, repairs and renovations at a glance. Illustrative images.</p>
         </div>
 
         <div class="gallery">
           <div class="gallery__track" id="galleryTrack" aria-label="Pool service gallery">
             <figure class="gallery__card reveal">
-              <img src="assets/img/reno-cape-960.webp" srcset="assets/img/reno-cape-640.webp 640w, assets/img/reno-cape-960.webp 960w" sizes="(max-width: 480px) 100vw, (max-width: 900px) 50vw, 33vw" alt="Luxury swimming pool with crystal-clear blue water, palm trees and mountain views on a bright South African day" width="960" height="536" loading="lazy" decoding="async">
+              <img src="assets/img/waterline-scrub-960.webp" srcset="assets/img/waterline-scrub-640.webp 640w, assets/img/waterline-scrub-960.webp 960w" sizes="(max-width: 480px) 100vw, 50vw" alt="Pool technician in the water scrubbing mosaic waterline tiles to remove calcium build-up" width="960" height="536" loading="lazy" decoding="async">
               <figcaption class="gallery__caption">
-                <strong><em>01</em> Luxury renovation</strong>
-                <span>Full transformation</span>
-              </figcaption>
-            </figure>
-            <figure class="gallery__card reveal d1">
-              <img src="assets/img/reno-karoo-960.webp" srcset="assets/img/reno-karoo-640.webp 640w, assets/img/reno-karoo-960.webp 960w" sizes="(max-width: 480px) 100vw, (max-width: 900px) 50vw, 33vw" alt="Night-time view of a luxury geometric pool with blue LED lighting, fire pit and Johannesburg city skyline" width="960" height="536" loading="lazy" decoding="async">
-              <figcaption class="gallery__caption">
-                <strong><em>02</em> Night lighting</strong>
-                <span>LED lights &amp; finishes</span>
-              </figcaption>
-            </figure>
-            <figure class="gallery__card reveal d2">
-              <img src="assets/img/waterline-scrub-960.webp" srcset="assets/img/waterline-scrub-640.webp 640w, assets/img/waterline-scrub-960.webp 960w" sizes="(max-width: 480px) 100vw, (max-width: 900px) 50vw, 33vw" alt="Pool technician in the water scrubbing mosaic waterline tiles to remove calcium build-up" width="960" height="536" loading="lazy" decoding="async">
-              <figcaption class="gallery__caption">
-                <strong><em>03</em> Waterline care</strong>
+                <strong><em>01</em> Waterline care</strong>
                 <span>Tile brushing &amp; balance</span>
               </figcaption>
             </figure>
-            <figure class="gallery__card reveal">
-              <img src="assets/img/scrub-960.webp" srcset="assets/img/scrub-640.webp 640w, assets/img/scrub-960.webp 960w" sizes="(max-width: 480px) 100vw, (max-width: 900px) 50vw, 33vw" alt="Pool technician in black gloves applying sealant to cracked pool coping tiles with crystal-clear water visible" width="960" height="536" loading="lazy" decoding="async">
+            <figure class="gallery__card reveal d1">
+              <img src="assets/img/scrub-960.webp" srcset="assets/img/scrub-640.webp 640w, assets/img/scrub-960.webp 960w" sizes="(max-width: 480px) 100vw, 50vw" alt="Pool technician in black gloves applying sealant to cracked pool coping tiles with crystal-clear water visible" width="960" height="536" loading="lazy" decoding="async">
               <figcaption class="gallery__caption">
-                <strong><em>04</em> Coping repair</strong>
+                <strong><em>02</em> Coping repair</strong>
                 <span>Full service visit</span>
               </figcaption>
             </figure>
-            <figure class="gallery__card reveal d1">
-              <img src="assets/img/sequence-restore-960.webp" srcset="assets/img/sequence-restore-640.webp 640w, assets/img/sequence-restore-960.webp 960w" sizes="(max-width: 480px) 100vw, (max-width: 900px) 50vw, 33vw" alt="Drained freeform concrete pool shell prepared for marble plaster resurfacing with tile samples stacked on the coping" width="960" height="540" loading="lazy" decoding="async">
+            <figure class="gallery__card reveal">
+              <img src="assets/img/sequence-restore-960.webp" srcset="assets/img/sequence-restore-640.webp 640w, assets/img/sequence-restore-960.webp 960w" sizes="(max-width: 480px) 100vw, 50vw" alt="Drained freeform concrete pool shell prepared for marble plaster resurfacing with tile samples stacked on the coping" width="960" height="540" loading="lazy" decoding="async">
               <figcaption class="gallery__caption">
-                <strong><em>05</em> Shell preparation</strong>
+                <strong><em>03</em> Shell preparation</strong>
                 <span>Resurfacing stage</span>
               </figcaption>
             </figure>
-            <figure class="gallery__card reveal d2">
-              <img src="assets/img/stone-courtyard-960.webp" srcset="assets/img/stone-courtyard-640.webp 640w, assets/img/stone-courtyard-960.webp 960w" sizes="(max-width: 480px) 100vw, (max-width: 900px) 50vw, 33vw" alt="Restored courtyard pool with sparkling turquoise water, natural stone paving and indigenous aloes" width="960" height="536" loading="lazy" decoding="async">
-              <figcaption class="gallery__caption">
-                <strong><em>06</em> Courtyard oasis</strong>
-                <span>Green-to-clean restore</span>
-              </figcaption>
-            </figure>
-            <figure class="gallery__card reveal">
-              <img src="assets/img/pool-luxury-960.webp" srcset="assets/img/pool-luxury-640.webp 640w, assets/img/pool-luxury-960.webp 960w" sizes="(max-width: 480px) 100vw, (max-width: 900px) 50vw, 33vw" alt="Crystal-clear luxury pool with natural stone coping, lush tropical garden and panoramic mountain views" width="960" height="536" loading="lazy" decoding="async">
-              <figcaption class="gallery__caption">
-                <strong><em>07</em> Crystal clear</strong>
-                <span>Weekly maintenance</span>
-              </figcaption>
-            </figure>
             <figure class="gallery__card reveal d1">
-              <img src="assets/img/pool-golden-960.webp" srcset="assets/img/pool-golden-640.webp 640w, assets/img/pool-golden-960.webp 960w" sizes="(max-width: 480px) 100vw, (max-width: 900px) 50vw, 33vw" alt="Golden-hour swimming pool with agapanthus and palm trees, warm sunset light reflecting across the water" width="960" height="536" loading="lazy" decoding="async">
+              <img src="assets/img/reno-karoo-960.webp" srcset="assets/img/reno-karoo-640.webp 640w, assets/img/reno-karoo-960.webp 960w" sizes="(max-width: 480px) 100vw, 50vw" alt="Night-time view of a luxury geometric pool with blue LED lighting, fire pit and Johannesburg city skyline" width="960" height="536" loading="lazy" decoding="async">
               <figcaption class="gallery__caption">
-                <strong><em>08</em> Golden hour</strong>
-                <span>Pool maintenance</span>
-              </figcaption>
-            </figure>
-            <figure class="gallery__card reveal d2">
-              <img src="assets/img/repair-detail-960.webp" srcset="assets/img/repair-detail-640.webp 640w, assets/img/repair-detail-960.webp 960w" sizes="(max-width: 480px) 100vw, (max-width: 900px) 50vw, 33vw" alt="Close-up of pool technician in navy uniform repairing pool tile at the waterline edge" width="960" height="536" loading="lazy" decoding="async">
-              <figcaption class="gallery__caption">
-                <strong><em>09</em> Expert repairs</strong>
-                <span>Tile &amp; waterline</span>
+                <strong><em>04</em> Night lighting</strong>
+                <span>LED lights &amp; finishes</span>
               </figcaption>
             </figure>
           </div>
@@ -940,14 +901,14 @@
       <div class="container">
         <div class="cta__panel reveal">
           <div class="cta__content">
-            <h2 class="cta__title">Ready for the clearest water on the street?</h2>
+            <h2 class="cta__title">Send us your worst pool.</h2>
             <p class="cta__desc">
-              Free quotes, fast scheduling, and work we stand behind. One message is all it takes.
+              After the hail, after winter, after you stopped looking. One photo starts your free quote.
             </p>
             <div class="cta__actions">
-              <a href="https://wa.me/27836883238?text=Hi%20Bantu%20Pools%2C%20I%27d%20like%20a%20free%20quote%20please" class="btn btn--white btn--lg" target="_blank" rel="noopener noreferrer">
+              <a href="https://wa.me/27836883238?text=Hi%20Bantu%20Pools%2C%20here%27s%20a%20photo%20of%20my%20pool.%20Can%20I%20get%20a%20free%20quote%3F" class="btn btn--white btn--lg" target="_blank" rel="noopener noreferrer">
                 <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
-                WhatsApp us
+                Send a photo
               </a>
               <a href="tel:+27836883238" class="btn btn--ghost btn--lg">
                 <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
